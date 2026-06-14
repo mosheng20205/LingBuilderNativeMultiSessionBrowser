@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LingBuilder 多会话浏览器</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #202124;
+      --panel: #292a2d;
+      --panel-2: #1f2029;
+      --line: #45475a;
+      --text: #e8eaed;
+      --muted: #a6adc8;
+      --blue: #8ab4f8;
+      --green: #94e2d5;
+      --yellow: #f9e2af;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      width: 100%;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Microsoft YaHei UI", "Microsoft YaHei", "Segoe UI", sans-serif;
+    }
+    body {
+      min-height: 100vh;
+      padding: 24px;
+      overflow-x: hidden;
+    }
+    main {
+      width: min(860px, calc(100vw - 48px));
+      max-width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: linear-gradient(180deg, #292a2d 0%, #202124 100%);
+      padding: 24px;
+      box-shadow: 0 16px 34px rgba(0, 0, 0, .24);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 13px;
+      border: 1px solid #4f5570;
+      border-radius: 999px;
+      background: #232634;
+      color: var(--blue);
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 18px rgba(148, 226, 213, .42);
+    }
+    h1 {
+      max-width: 760px;
+      margin: 18px 0 10px;
+      font-size: 27px;
+      line-height: 1.22;
+      letter-spacing: 0;
+    }
+    p {
+      max-width: 780px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.68;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 11px;
+      margin-top: 22px;
+    }
+    .card {
+      min-height: 106px;
+      border: 1px solid #3f4356;
+      border-radius: 9px;
+      background: var(--panel-2);
+      padding: 14px;
+    }
+    .card strong {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 9px;
+      font-size: 15px;
+    }
+    .card strong::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--blue);
+    }
+    .card:nth-child(2) strong::before { background: var(--green); }
+    .card:nth-child(3) strong::before { background: var(--yellow); }
+    .card span {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.62;
+    }
+    footer {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid #3f4356;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+    footer b { color: var(--text); }
+    @media (max-width: 980px) {
+      .grid { grid-template-columns: 1fr; }
+      .card { min-height: 0; }
+    }
+    @media (max-width: 760px) {
+      body { padding: 20px; }
+      main { width: 100%; padding: 24px; }
+      h1 { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="eyebrow"><span class="dot"></span> Win64 原生 HWND · 真实 WebView2</div>
+    <h1>多会话浏览器客户端已就绪</h1>
+    <p>这是 LingBuilder 生成的独立 C++ / Win64 浏览器客户端。每个会话都有独立 Profile，可保存登录状态、导入导出 Cookie，并通过左侧会话列表手动启动或切换。</p>
+    <section class="grid" aria-label="能力概览">
+      <div class="card">
+        <strong>会话记忆</strong>
+        <span>会话列表会在关闭和重新打开软件后自动恢复，顺序、名称和本地数据都会保留。</span>
+      </div>
+      <div class="card">
+        <strong>独立浏览器</strong>
+        <span>首次打开软件不会自动创建浏览器；点击左侧“打开”后才会启动对应会话的 WebView2。</span>
+      </div>
+      <div class="card">
+        <strong>Cookie 工具</strong>
+        <span>通过会话卡片的“更多”菜单导入或导出常见 JSON Cookie，适合多账号登录态迁移。</span>
+      </div>
+    </section>
+    <footer><b>提示：</b>关闭浏览器只会关闭当前 WebView2 窗口，不会删除会话；删除会话会先弹出二次确认。</footer>
+  </main>
+</body>
+</html>
